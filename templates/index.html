@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <form action="{{ url_for('index') }}" method="post" enctype="multipart/form-data">
+    <div>
+      <label for="image_file">Upload Leaf Image (PNG/JPG/WebP)</label>
+      <input type="file" accept="image/png,image/jpeg,image/jpg,image/webp" name="image_file" id="image_file" required>
+    </div>
+    <button type="submit">Analyze Leaf</button>
+  </form>
+</div>
+{% endblock %}

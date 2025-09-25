@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Plant Analysis Result</h2>
+  <ul>
+    <li><strong>Plant Name:</strong> {{ result.plant_name }}</li>
+    <li><strong>Healthy:</strong> {{ "Yes" if result.healthy else "No" }}</li>
+    {% if not result.healthy %}
+      <li><strong>Disease:</strong> {{ result.disease }}</li>
+    {% endif %}
+    <li><strong>Percentage</strong> {{ result.Scores }}</li>
+    <li><strong>Description</strong> {{ result.Description }}</li>
+    <li><strong>Solution</strong> {{ result.solution }}</li>
+  </ul>
+  <p><a href="{{ url_for('index') }}">Analyze another leaf</a></p>
+</div>
+{% endblock %}
