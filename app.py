@@ -1,7 +1,10 @@
 import os
 from flask import Flask, render_template, request, redirect, url_for, flash
 from werkzeug.utils import secure_filename
+from dotenv import load_dotenv
 from helpers.gemini_client import detect_plant_disease
+
+load_dotenv()  # Load API key and other env vars
 
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp"}
 
@@ -17,6 +20,8 @@ def create_app():
     @app.route("/", methods=["GET", "POST"])
     def index():
         if request.method == "POST":
+            language = request.form.get("language", "English")
+
             if "image_file" not in request.files:
                 flash(("error", "No image uploaded."))
                 return redirect(url_for("index"))
@@ -35,12 +40,12 @@ def create_app():
             file.save(save_path)
 
             try:
-                result = detect_plant_disease(save_path)
+                result = detect_plant_disease(save_path, language=language)
             except Exception as e:
                 flash(("error", f"Plant detection failed: {e}"))
                 return redirect(url_for("index"))
 
-            return render_template("plant_result.html", result=result)
+            return render_template("plant_result.html", result=result, language=language)
 
         return render_template("index.html")
 

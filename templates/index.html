@@ -6,7 +6,18 @@
       <label for="image_file">Upload Leaf Image (PNG/JPG/WebP)</label>
       <input type="file" accept="image/png,image/jpeg,image/jpg,image/webp" name="image_file" id="image_file" required>
     </div>
-    <button type="submit">Analyze Leaf</button>
+
+    <div style="margin-top: 15px;">
+      <label for="language">Select Output Language:</label>
+      <select name="language" id="language" required>
+        <option value="">-- Choose Language --</option>
+        <option value="English">English</option>
+        <option value="Hindi">Hindi</option>
+        <option value="Marathi">Marathi</option>
+      </select>
+    </div>
+
+    <button type="submit" style="margin-top: 20px;">Analyze Leaf</button>
   </form>
 </div>
 {% endblock %}
